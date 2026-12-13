@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sevinch Jaloliddinova — Academic Portfolio</title>
+
+  <!-- Custom SJ Serif Monogram SVG Favicon matching PDF palette -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3250'/%3E%3Cstop offset='100%25' stop-color='%23381E32'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23C996A0' stroke-opacity='0.4' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='28' font-weight='bold' fill='%238E99A8'%3ESJ%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0a1424',
+              900: '#0F1D32',
+              800: '#1E3250',
+              700: '#272943',
+            },
+            plum: {
+              900: '#381E32',
+            },
+            mauve: {
+              400: '#C996A0',
+              500: '#B5838D',
+            },
+            silver: {
+              400: '#8E99A8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Exact Deep Midnight Navy background from PDF */
+    body {
+      background-color: #0F1D32;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle Film-Grain Noise Texture Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Interactive Mouse-Following Radial Spotlight (Navy & Mauve tint) */
+    .spotlight-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        650px circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
+        rgba(30, 50, 80, 0.48),
+        rgba(56, 30, 50, 0.24) 45%,
+        transparent 75%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    /* PDF Signature Gradient (Slate Navy #1E3250 to Muted Plum #381E32) */
+    .pdf-gradient {
+      background: linear-gradient(135deg, #1E3250 0%, #272943 50%, #381E32 100%);
+    }
+
+    /* Glassmorphism Cards harmonized with the PDF palette */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(30, 50, 80, 0.45) 0%, rgba(39, 41, 67, 0.38) 55%, rgba(56, 30, 50, 0.42) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201, 150, 160, 0.14);
+      box-shadow: 0 12px 32px -8px rgba(7, 14, 26, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(201, 150, 160, 0.38);
+      box-shadow: 0 16px 40px -10px rgba(56, 30, 50, 0.48);
+    }
+
+    /* Infinite Horizontal Marquee Ticker */
+    .marquee-wrapper {
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      gap: 2.5rem;
+      min-width: 100%;
+      animation: scrollMarquee 28s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Subtle Sticky-Note Tilt Variants for Guestbook */
+    .note-tilt-1 { transform: rotate(-0.8deg); }
+    .note-tilt-2 { transform: rotate(0.7deg); }
+    .note-tilt-3 { transform: rotate(-0.4deg); }
+    .note-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    /* Print safeguard: ensure every section exports cleanly with zero blank pages */
+    @media print {
+      body { background: #0F1D32 !important; color: #F1F5F9 !important; }
+      .noise-overlay, .spotlight-glow, #neuralCanvas, #toastBanner { display: none !important; }
+      section, div, article { opacity: 1 !important; transform: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C996A0]/25 selection:text-[#F1F5F9] relative">
+
+  <!-- Film Grain & Interactive Spotlight Layers -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="spotlight-glow" id="spotlight" aria-hidden="true"></div>
+
+  <!-- Optional Neural Network / Constellation Canvas Background -->
+  <canvas id="neuralCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-0 transition-opacity duration-700"></canvas>
+
+  <!-- Toast Notification Banner (for clipboard copy & feedback) -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-[#1E3250] border border-[#C996A0]/50 text-slate-100 text-xs sm:text-sm font-medium shadow-2xl shadow-black/50 backdrop-blur-xl translate-y-6 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#C996A0]"></span>
+    <span id="toastText">Copied to clipboard!</span>
+  </div>
+
+  <!-- Sticky Top Glassmorphic Header -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0F1D32]/85 backdrop-blur-xl">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="font-serif text-lg sm:text-xl font-bold tracking-wider text-slate-100 hover:text-[#C996A0] transition-colors">
+        SEVINCH<span class="text-[#C996A0]">.</span>
+      </a>
+
+      <!-- Quick Section Jump Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-xs font-medium text-slate-300" aria-label="Section navigation">
+        <a href="#personal" id="navPersonal" class="hover:text-[#C996A0] transition-colors">Personal</a>
+        <a href="#scores" id="navScores" class="hover:text-[#C996A0] transition-colors">Scores</a>
+        <a href="#research" id="navResearch" class="hover:text-[#C996A0] transition-colors">Research</a>
+        <a href="#achievements" id="navAchievements" class="hover:text-[#C996A0] transition-colors">Achievements</a>
+        <a href="#interests" id="navInterests" class="hover:text-[#C996A0] transition-colors">Interests &amp; Art</a>
+        <a href="#connect" id="navConnect" class="hover:text-[#C996A0] transition-colors">Connect</a>
+      </nav>
+
+      <!-- Right Controls: Neural Network Easter Egg Toggle + Trilingual Switcher -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="neuralToggle"
+          type="button"
+          title="Toggle Neural Constellation Grid"
+          aria-label="Toggle Neural Constellation Grid"
+          class="w-9 h-9 rounded-full border border-white/10 bg-white/5 hover:bg-[#C996A0]/15 hover:border-[#C996A0]/45 text-slate-300 hover:text-[#C996A0] flex items-center justify-center font-serif text-sm transition-all cursor-pointer"
+        >
+          π
+        </button>
+
+        <!-- Language Switcher Pill -->
+        <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/10" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            data-lang="en"
+            class="lang-btn px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer bg-[#C996A0] text-[#0F1D32] shadow-sm"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            data-lang="uz"
+            class="lang-btn px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer text-slate-300 hover:text-white"
+          >
+            UZ
+          </button>
+          <button
+            type="button"
+            data-lang="ru"
+            class="lang-btn px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer text-slate-300 hover:text-white"
+          >
+            RU
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-20 space-y-20 sm:space-y-28">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left Column: Intro, Live Status, Bio, CTAs & Quote -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Live "Currently..." Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#C996A0]/10 border border-[#C996A0]/30 text-[#e7c6cd] text-xs sm:text-sm">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C996A0] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#C996A0]"></span>
+          </span>
+          <span id="statusText">Currently: Awaiting December SAT score &amp; prepping university apps</span>
+        </div>
+
+        <!-- Role Subtitle & Display Name -->
+        <div class="space-y-3">
+          <p id="roleSubtitle" class="text-sm sm:text-base font-medium tracking-wide text-[#C996A0]">
+            Student · Researcher · Debater · Creator
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-100 leading-[1.12]">
+            Sevinch <br class="hidden sm:inline" />
+            <span class="bg-gradient-to-r from-slate-100 via-slate-200 to-[#dcb5bd] bg-clip-text text-transparent">
+              Jaloliddinova.
+            </span>
+          </h1>
+        </div>
+
+        <!-- Personal Bio -->
+        <p id="heroBio" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+          High school researcher and debater interested in where math, tech, and creative work overlap. I like digging into hard problems, questioning assumptions, and building things from scratch.
+        </p>
+
+        <!-- Primary CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#personal"
+            id="btnAbout"
+            class="px-5 py-3 rounded-xl bg-[#C996A0] hover:bg-[#d6a6b0] text-[#0F1D32] font-semibold text-sm sm:text-base transition-all shadow-lg shadow-[#381E32]/40 hover:-translate-y-0.5"
+          >
+            See My Work
+          </a>
+          <a
+            href="#achievements"
+            id="btnAchievements"
+            class="px-5 py-3 rounded-xl bg-[#1E3250]/50 hover:bg-[#1E3250]/80 border border-[#C996A0]/25 text-slate-100 font-medium text-sm sm:text-base transition-all hover:-translate-y-0.5"
+          >
+            Achievements
+          </a>
+          <a
+            href="#connect"
+            id="btnConnectHero"
+            class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-medium text-sm sm:text-base transition-all hover:-translate-y-0.5"
+          >
+            Connect
+          </a>
+        </div>
+
+        <!-- Personal Quote Callout -->
+        <blockquote class="pt-3 border-l-2 border-[#C996A0]/70 pl-4">
+          <p id="heroQuote" class="font-serif italic text-base sm:text-lg text-slate-200">
+            “Throw any challenge at me—I’ll figure it out.”
+          </p>
+        </blockquote>
+      </div>
+
+      <!-- Right Column: Portrait Card -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="glass-card relative w-full max-w-sm rounded-3xl p-4 sm:p-5">
+          <div class="absolute -inset-0.5 rounded-3xl bg-gradient-to-tr from-[#1E3250]/40 via-transparent to-[#381E32]/50 blur-md -z-10"></div>
+
+          <!-- Portrait Container -->
+          <div class="pdf-gradient relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[#C996A0]/20 flex flex-col items-center justify-center p-6 text-center">
+            <!-- Portrait Photo (automatically checks both same folder & parent folder) -->
+            <img
+              id="portraitPreview"
+              src="photo_2026-11-30_14-08-24.jpg"
+              onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='../photo_2026-11-30_14-08-24.jpg';}"
+              alt="Sevinch Jaloliddinova"
+              class="absolute inset-0 z-10 w-full h-full object-cover object-top"
+            />
+
+            <!-- SJ Monogram Fallback (Hidden) -->
+            <div id="monogramPlaceholder" class="hidden flex flex-col items-center space-y-4">
+              <div class="w-28 h-28 rounded-full border border-[#8E99A8]/25 bg-[#0F1D32]/25 flex items-center justify-center shadow-inner">
+                <span class="font-serif text-5xl font-normal tracking-tight text-[#8E99A8] select-none">SJ</span>
+              </div>
+              <div class="space-y-1.5">
+                <p id="portraitCaption" class="text-xs font-medium tracking-[0.2em] uppercase text-[#B5838D]">
+                  Sevinch Jaloliddinova
+                </p>
+                <p id="portraitSubcaption" class="text-xs text-[#8E99A8]/80">
+                  Bulungur · Samarkand · 2026
+                </p>
+              </div>
+            </div>
+
+            <!-- Hidden Upload Trigger -->
+            <label for="photoInput" class="hidden">
+              <span id="uploadPhotoLabel">+ Add Photo</span>
+              <input id="photoInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Card Footer Bar -->
+          <div class="mt-4 px-1 flex items-center justify-between text-xs text-[#8E99A8]">
+            <span class="font-medium text-slate-200">Sevinch Jaloliddinova</span>
+            <span class="font-mono text-[11px] text-[#C996A0]">01 / PERSONAL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE HORIZONTAL CORE VALUES MARQUEE -->
+    <section aria-label="Core Values" class="py-4 border-y border-[#C996A0]/15 bg-[#1E3250]/25 rounded-2xl">
+      <div class="marquee-wrapper">
+        <div class="marquee-track items-center py-1" id="marqueeTrack1"></div>
+        <div class="marquee-track items-center py-1 ml-10" id="marqueeTrack2" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 01 / PERSONAL BENTO GRID SECTION -->
+    <section id="personal" class="space-y-6 scroll-mt-24">
+      <div class="space-y-1.5">
+        <p id="kickerPersonal" class="text-xs font-semibold tracking-[0.2em] uppercase text-[#C996A0]">
+          01 / PERSONAL
+        </p>
+        <h2 id="headingPersonal" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">
+          Background &amp; Academic Path
+        </h2>
+      </div>
+
+      <!-- Glassmorphism Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        <!-- Main Story Card (7 cols) -->
+        <div class="glass-card md:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-[#C996A0]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#C996A0]"></span>
+            <span id="labelStory">My Story</span>
+          </div>
+          <p id="personalStory" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Born in Bulungur, Samarkand in March 2010, I’m currently a second-year student at Technical School No. 1. Right now, I’m focused on research and preparing to major in Computer Science or AI at CMU Qatar, UDST, Boston University, Rice, or Duke Kunshan University (DKU).
+          </p>
+        </div>
+
+        <!-- Born & Hometown Card (5 cols) -->
+        <div class="glass-card md:col-span-5 rounded-2xl p-6 flex flex-col justify-between space-y-3">
+          <span id="labelBorn" class="text-xs font-semibold uppercase tracking-wider text-[#8E99A8]">
+            Born &amp; Hometown
+          </span>
+          <div>
+            <p id="valBornMain" class="font-serif text-xl sm:text-2xl font-semibold text-slate-100">
+              March 2010
+            </p>
+            <p id="valBornSub" class="text-sm text-slate-300 mt-1">
+              Bulungur, Samarkand, Uzbekistan
+            </p>
+          </div>
+        </div>
+
+        <!-- Education Card (5 cols) -->
+        <div class="glass-card md:col-span-5 rounded-2xl p-6 flex flex-col justify-between space-y-3">
+          <span id="labelEducation" class="text-xs font-semibold uppercase tracking-wider text-[#8E99A8]">
+            Education
+          </span>
+          <div>
+            <p id="valEduMain" class="font-serif text-xl font-semibold text-slate-100">
+              Technical School No. 1
+            </p>
+            <p id="valEduSub" class="text-sm text-[#C996A0] mt-1">
+              2nd Year Student
+            </p>
+          </div>
+        </div>
+
+        <!-- Intended Major Card (7 cols) -->
+        <div class="glass-card md:col-span-7 rounded-2xl p-6 flex flex-col justify-between space-y-3">
+          <span id="labelMajor" class="text-xs font-semibold uppercase tracking-wider text-[#8E99A8]">
+            Intended Major
+          </span>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p id="valMajorMain" class="font-serif text-xl sm:text-2xl font-semibold text-slate-100">
+              Computer Science / Artificial Intelligence
+            </p>
+            <div class="flex gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#1E3250]/80 border border-[#C996A0]/25 text-xs font-medium text-[#C996A0]">CS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#381E32]/80 border border-[#C996A0]/25 text-xs font-medium text-[#e7c6cd]">AI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Target Universities Full-Width Bento Card (12 cols) -->
+        <div class="glass-card md:col-span-12 rounded-2xl p-6 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="labelUniversities" class="text-xs font-semibold uppercase tracking-wider text-[#8E99A8]">
+              Target Universities
+            </span>
+            <span id="labelTargetNote" class="text-xs text-[#8E99A8]">
+              Computer Science &amp; AI Track
+            </span>
+          </div>
+          <div id="universityPills" class="flex flex-wrap gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / SCORES & PROGRAMS SECTION -->
+    <section id="scores" class="space-y-6 scroll-mt-24">
+      <div class="space-y-1.5">
+        <p id="kickerScores" class="text-xs font-semibold tracking-[0.2em] uppercase text-[#C996A0]">
+          02 / SCORES &amp; PROGRAMS
+        </p>
+        <h2 id="headingScores" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">
+          Standardized Tests &amp; Selective Admissions
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- IELTS 7.5 Card -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-[#1E3250]/80 border border-[#C996A0]/25 text-xs font-semibold tracking-wider text-[#C996A0]">
+              IELTS
+            </span>
+            <span id="ieltsBadge" class="text-xs text-[#8E99A8]">Academic</span>
+          </div>
+          <div>
+            <p class="font-serif text-4xl sm:text-5xl font-bold text-slate-100">7.5</p>
+            <p id="ieltsSub" class="text-sm text-slate-300 mt-2">
+              Overall Band Score · C1 Proficient
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 text-xs text-[#8E99A8] flex items-center justify-between">
+            <span id="ieltsFooter">Verified English Proficiency</span>
+            <span class="text-[#C996A0]">✓</span>
+          </div>
+        </div>
+
+        <!-- SAT 1330 Card -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-[#1E3250]/80 border border-[#C996A0]/25 text-xs font-semibold tracking-wider text-[#C996A0]">
+              SAT
+            </span>
+            <span id="satBadge" class="px-2 py-0.5 rounded-full bg-[#C996A0]/15 text-[11px] font-medium text-[#e7c6cd]">
+              Dec Score Pending
+            </span>
+          </div>
+          <div>
+            <p class="font-serif text-4xl sm:text-5xl font-bold text-slate-100">1330</p>
+            <p id="satSub" class="text-sm text-slate-300 mt-2">
+              Current score — awaiting December SAT results (aiming higher)
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 text-xs text-[#8E99A8] flex items-center justify-between">
+            <span id="satFooter">Retake Completed · Dec 2026</span>
+            <span class="text-[#C996A0]">↗</span>
+          </div>
+        </div>
+
+        <!-- Milliy Dastur Card -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5 border-[#C996A0]/30">
+          <div class="flex items-center justify-between">
+            <span id="milliyTag" class="px-2.5 py-1 rounded-lg bg-[#381E32]/85 border border-[#C996A0]/35 text-xs font-semibold tracking-wider text-[#e7c6cd]">
+              MILLIY DASTUR
+            </span>
+            <span id="milliyTopBadge" class="text-xs font-mono text-[#C996A0]">Top ~2%</span>
+          </div>
+          <div>
+            <p id="milliyRank" class="font-serif text-3xl sm:text-4xl font-bold text-slate-100">
+              #64 <span class="text-lg sm:text-xl font-normal text-[#8E99A8]">/ 3,000+</span>
+            </p>
+            <p id="milliySub" class="text-sm text-slate-300 mt-2">
+              Ranked 64th out of over 3,000 students in Samarkand to earn admission into the National Program.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 text-xs text-[#8E99A8] flex items-center justify-between">
+            <span id="milliyFooter">National Program Scholar</span>
+            <span class="text-[#C996A0]">★</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / RESEARCH SECTION -->
+    <section id="research" class="space-y-6 scroll-mt-24">
+      <div class="space-y-1.5">
+        <p id="kickerResearch" class="text-xs font-semibold tracking-[0.2em] uppercase text-[#C996A0]">
+          03 / RESEARCH
+        </p>
+        <h2 id="headingResearch" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">
+          Published Inquiry &amp; Fellowship
+        </h2>
+      </div>
+
+      <!-- Featured Publication Card -->
+      <article class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-[#381E32]/30 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="space-y-4 max-w-3xl">
+            <!-- Atlas Research Institute Alumna Badge -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="atlasBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C996A0]/15 border border-[#C996A0]/35 text-xs font-semibold text-[#e7c6cd]">
+                <span>✦</span>
+                <span>Atlas Research Institute Alumna</span>
+              </span>
+              <span id="researchFieldBadge" class="px-3 py-1 rounded-full bg-[#0F1D32]/60 border border-white/10 text-xs text-[#8E99A8]">
+                Education Policy &amp; Empirical Research
+              </span>
+            </div>
+
+            <!-- Paper Title -->
+            <h3 id="paperTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100 leading-snug">
+              “Why Students in Samarkand Rely on Additional Classes”
+            </h3>
+
+            <!-- Concise Natural Summary -->
+            <p id="paperSummary" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              An empirical investigation examining the growing reliance on private tutoring and supplementary courses among high school students in Samarkand. The study analyzes university entrance exam pressure, classroom resource gaps, and how extracurricular prep shapes student study habits and academic outcomes.
+            </p>
+          </div>
+
+          <!-- Archive / Institute Reference Box -->
+          <div class="lg:w-64 shrink-0 rounded-2xl bg-[#0F1D32]/65 border border-[#C996A0]/20 p-5 space-y-3">
+            <p id="archiveLabel" class="text-[11px] font-semibold uppercase tracking-wider text-[#8E99A8]">
+              Publication Archive
+            </p>
+            <p id="archiveInstitute" class="font-serif text-base font-semibold text-slate-100">
+              Atlas Research Institute
+            </p>
+            <p id="archiveNote" class="text-xs text-slate-300 leading-relaxed">
+              Available in the Atlas Research Institute alumni publication directory.
+            </p>
+            <div class="pt-1">
+              <span id="archiveStatus" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#C996A0]">
+                <span>Alumna Fellow</span>
+                <span>·</span>
+                <span>Samarkand</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 04 / ACHIEVEMENTS (OLYMPIADS & DEBATE) SECTION -->
+    <section id="achievements" class="space-y-6 scroll-mt-24">
+      <div class="space-y-1.5">
+        <p id="kickerAchievements" class="text-xs font-semibold tracking-[0.2em] uppercase text-[#C996A0]">
+          04 / ACHIEVEMENTS
+        </p>
+        <h2 id="headingAchievements" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">
+          Academic Olympiads &amp; Competitive Debate
+        </h2>
+      </div>
+
+      <div id="achievementsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated dynamically via JS for EN / UZ / RU -->
+      </div>
+    </section>
+
+    <!-- 05 / PERSONAL INTERESTS & ART GALLERY SECTION -->
+    <section id="interests" class="space-y-8 scroll-mt-24">
+      <div class="space-y-1.5">
+        <p id="kickerInterests" class="text-xs font-semibold tracking-[0.2em] uppercase text-[#C996A0]">
+          05 / BEYOND ACADEMICS
+        </p>
+        <h2 id="headingInterests" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">
+          Personal Interests &amp; Art Gallery
+        </h2>
+        <p id="subtitleInterests" class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+          Outside of exams and research papers, I spend my time mentoring debaters, playing court sports, experimenting in the kitchen, and sketching.
+        </p>
+      </div>
+
+      <!-- 7 Personal Interests Pills / Mini-Cards Grid -->
+      <div id="interestsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Populated dynamically via JS for EN / UZ / RU -->
+      </div>
+
+      <!-- 3-Frame Art Gallery -->
+      <div class="space-y-4 pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="artGalleryHeading" class="font-serif text-xl sm:text-2xl font-semibold text-slate-100">
+            Selected Artworks
+          </h3>
+          <span id="artGalleryHint" class="text-xs text-[#8E99A8]">
+            Original hand-drawn works
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Artwork Frame 01 -->
+          <article class="glass-card rounded-3xl p-4 flex flex-col justify-between space-y-4">
+            <div class="pdf-gradient relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[#C996A0]/25 flex flex-col items-center justify-center p-5 text-center">
+              <img
+                id="artImg1"
+                src="photo_2026-11-30_14-18-55.jpg"
+                onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='../photo_2026-11-30_14-18-55.jpg';}"
+                alt="Artwork 01 by Sevinch Jaloliddinova"
+                class="absolute inset-0 z-10 w-full h-full object-cover"
+              />
+              <div id="artPlaceholder1" class="hidden flex flex-col items-center space-y-3">
+                <div class="space-y-1">
+                  <p class="font-serif text-base font-semibold text-slate-200 art-frame-label" data-index="1">Artwork 01</p>
+                  <p class="text-xs text-[#8E99A8] art-upload-cta"></p>
+                </div>
+              </div>
+              <span class="hidden art-change-pill"></span>
+              <input id="artInput1" data-slot="1" type="file" accept="image/*" class="art-file-input hidden" />
+            </div>
+
+            <div class="px-1 space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-mono text-[#C996A0]">
+                <span>01 / ARTWORK</span>
+                <span>2026</span>
+              </div>
+              <input
+                type="text"
+                id="artTitle1"
+                value="Artwork 01"
+                aria-label="Artwork 01 title"
+                class="w-full bg-transparent font-serif text-base font-semibold text-slate-100 focus:outline-none focus:text-[#C996A0] border-b border-transparent focus:border-[#C996A0]/40 pb-0.5 transition-colors"
+              />
+              <input
+                type="text"
+                id="artCaption1"
+                placeholder="Add a short caption or medium..."
+                aria-label="Artwork 01 caption"
+                class="w-full bg-transparent text-xs text-slate-300 placeholder-slate-500 focus:outline-none focus:text-slate-100 transition-colors"
+              />
+            </div>
+          </article>
+
+          <!-- Artwork Frame 02 -->
+          <article class="glass-card rounded-3xl p-4 flex flex-col justify-between space-y-4">
+            <div class="pdf-gradient relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[#C996A0]/25 flex flex-col items-center justify-center p-5 text-center">
+              <img
+                id="artImg2"
+                src="photo_2026-11-30_14-18-51.jpg"
+                onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='../photo_2026-11-30_14-18-51.jpg';}"
+                alt="Artwork 02 by Sevinch Jaloliddinova"
+                class="absolute inset-0 z-10 w-full h-full object-cover"
+              />
+              <div id="artPlaceholder2" class="hidden flex flex-col items-center space-y-3">
+                <div class="space-y-1">
+                  <p class="font-serif text-base font-semibold text-slate-200 art-frame-label" data-index="2">Artwork 02</p>
+                  <p class="text-xs text-[#8E99A8] art-upload-cta"></p>
+                </div>
+              </div>
+              <span class="hidden art-change-pill"></span>
+              <input id="artInput2" data-slot="2" type="file" accept="image/*" class="art-file-input hidden" />
+            </div>
+
+            <div class="px-1 space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-mono text-[#C996A0]">
+                <span>02 / ARTWORK</span>
+                <span>2026</span>
+              </div>
+              <input
+                type="text"
+                id="artTitle2"
+                value="Artwork 02"
+                aria-label="Artwork 02 title"
+                class="w-full bg-transparent font-serif text-base font-semibold text-slate-100 focus:outline-none focus:text-[#C996A0] border-b border-transparent focus:border-[#C996A0]/40 pb-0.5 transition-colors"
+              />
+              <input
+                type="text"
+                id="artCaption2"
+                placeholder="Add a short caption or medium..."
+                aria-label="Artwork 02 caption"
+                class="w-full bg-transparent text-xs text-slate-300 placeholder-slate-500 focus:outline-none focus:text-slate-100 transition-colors"
+              />
+            </div>
+          </article>
+
+          <!-- Artwork Frame 03 -->
+          <article class="glass-card rounded-3xl p-4 flex flex-col justify-between space-y-4">
+            <div class="pdf-gradient relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[#C996A0]/25 flex flex-col items-center justify-center p-5 text-center">
+              <img
+                id="artImg3"
+                src="photo_2026-11-30_14-18-44.jpg"
+                onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='../photo_2026-11-30_14-18-44.jpg';}"
+                alt="Artwork 03 by Sevinch Jaloliddinova"
+                class="absolute inset-0 z-10 w-full h-full object-cover"
+              />
+              <div id="artPlaceholder3" class="hidden flex flex-col items-center space-y-3">
+                <div class="space-y-1">
+                  <p class="font-serif text-base font-semibold text-slate-200 art-frame-label" data-index="3">Artwork 03</p>
+                  <p class="text-xs text-[#8E99A8] art-upload-cta"></p>
+                </div>
+              </div>
+              <span class="hidden art-change-pill"></span>
+              <input id="artInput3" data-slot="3" type="file" accept="image/*" class="art-file-input hidden" />
+            </div>
+
+            <div class="px-1 space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-mono text-[#C996A0]">
+                <span>03 / ARTWORK</span>
+                <span>2026</span>
+              </div>
+              <input
+                type="text"
+                id="artTitle3"
+                value="Artwork 03"
+                aria-label="Artwork 03 title"
+                class="w-full bg-transparent font-serif text-base font-semibold text-slate-100 focus:outline-none focus:text-[#C996A0] border-b border-transparent focus:border-[#C996A0]/40 pb-0.5 transition-colors"
+              />
+              <input
+                type="text"
+                id="artCaption3"
+                placeholder="Add a short caption or medium..."
+                aria-label="Artwork 03 caption"
+                class="w-full bg-transparent text-xs text-slate-300 placeholder-slate-500 focus:outline-none focus:text-slate-100 transition-colors"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / GUESTBOOK / LEAVE A NOTE SECTION -->
+    <section id="guestbook" class="space-y-8 scroll-mt-24">
+      <div class="space-y-2 max-w-2xl">
+        <p id="kickerGuestbook" class="text-xs font-semibold tracking-[0.2em] uppercase text-[#C996A0]">
+          06 / GUESTBOOK
+        </p>
+        <h2 id="headingGuestbook" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">
+          Leave a Note
+        </h2>
+        <p id="subtitleGuestbook" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Have feedback on my projects, a question, or just want to say hi? Drop a message below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Comment Submission Form (5 cols) -->
+        <form id="noteForm" class="glass-card lg:col-span-5 rounded-2xl p-6 space-y-4">
+          <div class="space-y-1.5">
+            <label for="noteName" id="formNameLabel" class="block text-xs font-medium text-slate-300">
+              Your name
+            </label>
+            <input
+              id="noteName"
+              type="text"
+              required
+              maxlength="60"
+              placeholder="Your name"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1D32]/80 border border-white/10 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C996A0]/60 transition-colors"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="noteRole" id="formRoleLabel" class="block text-xs font-medium text-slate-300">
+              Who are you?
+            </label>
+            <input
+              id="noteRole"
+              type="text"
+              maxlength="60"
+              placeholder="Who are you? (e.g., Student, Mentor, Friend)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1D32]/80 border border-white/10 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C996A0]/60 transition-colors"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="noteMessage" id="formMsgLabel" class="block text-xs font-medium text-slate-300">
+              Message
+            </label>
+            <textarea
+              id="noteMessage"
+              rows="3"
+              required
+              maxlength="320"
+              placeholder="Write your message here..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1D32]/80 border border-white/10 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C996A0]/60 transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between gap-3">
+            <button
+              type="submit"
+              id="btnPostNote"
+              class="px-5 py-2.5 rounded-xl bg-[#C996A0] hover:bg-[#d6a6b0] text-[#0F1D32] font-semibold text-sm transition-all shadow-md shadow-[#381E32]/30 cursor-pointer"
+            >
+              Post Note
+            </button>
+            <span id="noteConfirmation" class="hidden text-xs font-medium text-[#e7c6cd]">
+              Thanks for leaving a note!
+            </span>
+          </div>
+        </form>
+
+        <!-- Frosted-Glass Sticky-Note Cards Grid (7 cols) -->
+        <div id="notesGrid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 07 / CONNECT & CONTACT SECTION -->
+    <section id="connect" class="space-y-6 scroll-mt-24">
+      <div class="space-y-1.5">
+        <p id="kickerConnect" class="text-xs font-semibold tracking-[0.2em] uppercase text-[#C996A0]">
+          07 / CONNECT
+        </p>
+        <h2 id="headingConnect" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-100">
+          Get in Touch
+        </h2>
+        <p id="subtitleConnect" class="text-sm sm:text-base text-slate-300 max-w-2xl">
+          Open to research collaborations, debate discussions, and university application conversations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Telegram Card (Entire card opens Telegram directly) -->
+        <div
+          onclick="if(!event.target.closest('a,button')) window.open('https://t.me/jaloliddinovaa_s', '_blank', 'noopener,noreferrer')"
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group"
+        >
+          <div class="flex items-center justify-between">
+            <a
+              href="https://t.me/jaloliddinovaa_s"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Telegram Profile"
+              class="w-10 h-10 rounded-xl bg-[#1E3250]/85 border border-[#C996A0]/25 group-hover:border-[#C996A0]/60 flex items-center justify-center text-[#C996A0] transition-colors"
+            >
+              <!-- Telegram Paper Plane SVG -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13" />
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+              </svg>
+            </a>
+            <span class="text-[11px] font-mono text-[#8E99A8]">Telegram</span>
+          </div>
+
+          <div>
+            <a
+              href="https://t.me/jaloliddinovaa_s"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block font-serif text-lg font-semibold text-slate-100 group-hover:text-[#C996A0] transition-colors"
+            >
+              @jaloliddinovaa_s
+            </a>
+            <p id="tgDesc" class="text-xs text-slate-300 mt-1">Fastest way to message me directly</p>
+          </div>
+
+          <div class="pt-2 flex items-center gap-2">
+            <a
+              href="https://t.me/jaloliddinovaa_s"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="tgOpenBtn"
+              class="flex-1 text-center px-3.5 py-2 rounded-xl bg-[#C996A0] hover:bg-[#d6a6b0] text-[#0F1D32] font-semibold text-xs transition-colors"
+            >
+              Open Telegram
+            </a>
+            <button
+              type="button"
+              data-copy="@jaloliddinovaa_s"
+              class="copy-btn px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition-colors cursor-pointer"
+              title="Copy Telegram handle"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- LinkedIn Card (Entire card opens LinkedIn directly) -->
+        <div
+          onclick="if(!event.target.closest('a,button')) window.open('https://www.linkedin.com/in/sevinch-jaloliddinova', '_blank', 'noopener,noreferrer')"
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group"
+        >
+          <div class="flex items-center justify-between">
+            <a
+              href="https://www.linkedin.com/in/sevinch-jaloliddinova"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open LinkedIn Profile"
+              class="w-10 h-10 rounded-xl bg-[#1E3250]/85 border border-[#C996A0]/25 group-hover:border-[#C996A0]/60 flex items-center justify-center text-[#C996A0] transition-colors"
+            >
+              <!-- LinkedIn Icon SVG -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <span class="text-[11px] font-mono text-[#8E99A8]">LinkedIn</span>
+          </div>
+
+          <div>
+            <a
+              href="https://www.linkedin.com/in/sevinch-jaloliddinova"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block font-serif text-base sm:text-lg font-semibold text-slate-100 group-hover:text-[#C996A0] break-all transition-colors"
+            >
+              in/sevinch-jaloliddinova
+            </a>
+            <p id="liDesc" class="text-xs text-slate-300 mt-1">Academic updates, research &amp; network</p>
+          </div>
+
+          <div class="pt-2 flex items-center gap-2">
+            <a
+              href="https://www.linkedin.com/in/sevinch-jaloliddinova"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="liOpenBtn"
+              class="flex-1 text-center px-3.5 py-2 rounded-xl bg-[#1E3250]/80 hover:bg-[#1E3250] border border-[#C996A0]/30 text-slate-100 font-medium text-xs transition-colors"
+            >
+              View Profile
+            </a>
+            <button
+              type="button"
+              data-copy="https://www.linkedin.com/in/sevinch-jaloliddinova"
+              class="copy-btn px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition-colors cursor-pointer"
+              title="Copy LinkedIn URL"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Email Card (Entire card opens Email composer directly) -->
+        <div
+          onclick="if(!event.target.closest('a,button')) window.location.href='mailto:j.sevinch10@gmail.com'"
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5 cursor-pointer group"
+        >
+          <div class="flex items-center justify-between">
+            <a
+              href="mailto:j.sevinch10@gmail.com"
+              aria-label="Send Email"
+              class="w-10 h-10 rounded-xl bg-[#381E32]/85 border border-[#C996A0]/25 group-hover:border-[#C996A0]/60 flex items-center justify-center text-[#e7c6cd] transition-colors"
+            >
+              <!-- Envelope SVG -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+            <span class="text-[11px] font-mono text-[#8E99A8]">Email</span>
+          </div>
+
+          <div>
+            <a
+              href="mailto:j.sevinch10@gmail.com"
+              class="block font-serif text-base sm:text-lg font-semibold text-slate-100 group-hover:text-[#C996A0] break-all transition-colors"
+            >
+              j.sevinch10@gmail.com
+            </a>
+            <p id="emailDesc" class="text-xs text-slate-300 mt-1">For formal inquiries &amp; research</p>
+          </div>
+
+          <div class="pt-2 flex items-center gap-2">
+            <a
+              href="mailto:j.sevinch10@gmail.com"
+              id="emailSendBtn"
+              class="flex-1 text-center px-3.5 py-2 rounded-xl bg-[#1E3250]/80 hover:bg-[#1E3250] border border-[#C996A0]/30 text-slate-100 font-medium text-xs transition-colors"
+            >
+              Send Email
+            </a>
+            <button
+              type="button"
+              data-copy="j.sevinch10@gmail.com"
+              class="copy-btn px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition-colors cursor-pointer"
+              title="Copy Email Address"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#0a1424]/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#8E99A8]">
+      <p id="footerText">© 2026 Sevinch Jaloliddinova · Made with curiosity.</p>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:text-[#C996A0] transition-colors">↑ Top</a>
+        <span class="text-slate-600">|</span>
+        <span class="font-mono text-xs text-[#8E99A8]/70">EN · UZ · RU</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. TRILINGUAL PORTFOLIO DATA (EN / UZ / RU)
+    // ==========================================
+    const translations = {
+      en: {
+        navPersonal: "Personal",
+        navScores: "Scores",
+        navResearch: "Research",
+        navAchievements: "Achievements",
+        navInterests: "Interests & Art",
+        navConnect: "Connect",
+        roleSubtitle: "Student · Researcher · Debater · Creator",
+        statusText: "Currently: Awaiting December SAT score & prepping university apps",
+        heroBio: "High school researcher and debater interested in where math, tech, and creative work overlap. I like digging into hard problems, questioning assumptions, and building things from scratch.",
+        btnAbout: "See My Work",
+        btnAchievements: "Achievements",
+        btnConnectHero: "Connect",
+        heroQuote: "“Throw any challenge at me—I’ll figure it out.”",
+        uploadPhotoLabel: "+ Add Photo",
+        portraitCaption: "Sevinch Jaloliddinova",
+        portraitSubcaption: "Bulungur · Samarkand · 2026",
+        marqueeValues: [
+          "Intellectual Curiosity",
+          "Academic Excellence",
+          "Creative Expression",
+          "Continuous Growth"
+        ],
+        // 01 / Personal
+        kickerPersonal: "01 / PERSONAL",
+        headingPersonal: "Background & Academic Path",
+        labelStory: "My Story",
+        personalStory: "Born in Bulungur, Samarkand in March 2010, I’m currently a second-year student at Technical School No. 1. Right now, I’m focused on research and preparing to major in Computer Science or AI at CMU Qatar, UDST, Boston University, Rice, or Duke Kunshan University (DKU).",
+        labelBorn: "Born & Hometown",
+        valBornMain: "March 2010",
+        valBornSub: "Bulungur, Samarkand, Uzbekistan",
+        labelEducation: "Education",
+        valEduMain: "Technical School No. 1",
+        valEduSub: "2nd Year Student",
+        labelMajor: "Intended Major",
+        valMajorMain: "Computer Science / Artificial Intelligence",
+        labelUniversities: "Target Universities",
+        labelTargetNote: "Computer Science & AI Track",
+        universities: [
+          "CMU Qatar",
+          "University of Doha for Science and Technology (UDST)",
+          "Boston University",
+          "Rice University",
+          "Duke Kunshan University (DKU)"
+        ],
+        // 02 / Scores & Programs
+        kickerScores: "02 / SCORES & PROGRAMS",
+        headingScores: "Standardized Tests & Selective Admissions",
+        ieltsBadge: "Academic",
+        ieltsSub: "Overall Band Score · C1 Proficient",
+        ieltsFooter: "Verified English Proficiency",
+        satBadge: "Dec Score Pending",
+        satSub: "Current score — awaiting December SAT results (aiming higher)",
+        satFooter: "Retake Completed · Dec 2026",
+        milliyTag: "MILLIY DASTUR",
+        milliyTopBadge: "Top ~2%",
+        milliySub: "Ranked 64th out of over 3,000 students in Samarkand to earn admission into the National Program.",
+        milliyFooter: "National Program Scholar",
+        // 03 / Research
+        kickerResearch: "03 / RESEARCH",
+        headingResearch: "Published Inquiry & Fellowship",
+        atlasBadge: "Atlas Research Institute Alumna",
+        researchFieldBadge: "Education Policy & Empirical Research",
+        paperTitle: "“Why Students in Samarkand Rely on Additional Classes”",
+        paperSummary: "An empirical investigation examining the growing reliance on private tutoring and supplementary courses among high school students in Samarkand. The study analyzes university entrance exam pressure, classroom resource gaps, and how extracurricular prep shapes student study habits and academic outcomes.",
+        archiveLabel: "Publication Archive",
+        archiveInstitute: "Atlas Research Institute",
+        archiveNote: "Featured in the Atlas Research Institute alumni publication directory.",
+        archiveStatus: "Alumna Fellow · Samarkand",
+        // 04 / Achievements
+        kickerAchievements: "04 / ACHIEVEMENTS",
+        headingAchievements: "Academic Olympiads & Competitive Debate",
+        achievementsCards: [
+          {
+            badge: "1st Place · Bulungur District",
+            title: "1st Place — Bulungur District English Olympiad",
+            desc: "Ranked first overall in the Bulungur District stage of the English language subject olympiad.",
+            footer: "Bulungur District · 1st Place"
+          },
+          {
+            badge: "2x District Winner",
+            title: "Registon Olympiad Winner (Twice)",
+            desc: "Earned top honors twice at the district stage of the Registon Olympiad, demonstrating consistent academic rigor.",
+            footer: "Registon Olympiad · 2x"
+          },
+          {
+            badge: "3x Best Debater",
+            title: "Three-Time Best Debater",
+            desc: "Recognized as Best Debater across three competitive tournaments for structured argumentation, rebuttal, and public speaking.",
+            footer: "Competitive Debate · 3x"
+          }
+        ],
+        // 05 / Beyond Academics (Personal Interests & Art)
+        kickerInterests: "05 / BEYOND ACADEMICS",
+        headingInterests: "Personal Interests & Art Gallery",
+        subtitleInterests: "Outside of exams and research papers, I spend my time judging and mentoring debaters, playing court sports, cooking, and creating visual art.",
+        interestsList: [
+          { title: "Debate Judge", sub: "Tournament Adjudication", icon: "⚖️" },
+          { title: "Debate Mentor", sub: "Coaching & Speaker Prep", icon: "🎙️" },
+          { title: "Volleyball · 3 Years", sub: "Team Court Sport", icon: "🏐" },
+          { title: "Badminton", sub: "Racket Sport", icon: "🏸" },
+          { title: "Research", sub: "Independent Inquiry", icon: "🔬" },
+          { title: "Cooking · 4 Years", sub: "Culinary Experiments", icon: "🍳" },
+          { title: "Visual Art", sub: "Drawing & Painting", icon: "🎨" }
+        ],
+        artGalleryHeading: "Selected Artworks",
+        artGalleryHint: "Original hand-drawn works",
+        artFramePrefix: "Artwork 0",
+        artUploadCta: "",
+        artChangePill: "",
+        artCaptionPlaceholder: "Add a short caption or medium...",
+        // 06 / Guestbook
+        kickerGuestbook: "06 / GUESTBOOK",
+        headingGuestbook: "Leave a Note",
+        subtitleGuestbook: "Have feedback on my projects, a question, or just want to say hi? Drop a message below.",
+        formNameLabel: "Your name",
+        namePlaceholder: "Your name",
+        formRoleLabel: "Who are you?",
+        rolePlaceholder: "Who are you? (e.g., Student, Mentor, Friend)",
+        formMsgLabel: "Message",
+        msgPlaceholder: "Write your message here...",
+        btnPostNote: "Post Note",
+        noteConfirmation: "Thanks for leaving a note!",
+        // 07 / Connect
+        kickerConnect: "07 / CONNECT",
+        headingConnect: "Get in Touch",
+        subtitleConnect: "Open to research collaborations, debate discussions, and university application conversations.",
+        tgDesc: "Fastest way to message me directly",
+        tgOpenBtn: "Open Telegram",
+        liDesc: "Academic updates, research & network",
+        liOpenBtn: "View Profile",
+        emailDesc: "For formal inquiries & research",
+        emailSendBtn: "Send Email",
+        copiedToast: "Copied to clipboard!",
+        footerText: "© 2026 Sevinch Jaloliddinova · Made with curiosity."
+      },
+
+      uz: {
+        navPersonal: "Shaxsiy",
+        navScores: "Natijalar",
+        navResearch: "Tadqiqot",
+        navAchievements: "Yutuqlar",
+        navInterests: "Qiziqishlar",
+        navConnect: "Aloqa",
+        roleSubtitle: "O‘quvchi · Tadqiqotchi · Debatchi · Yaratuvchi",
+        statusText: "Hozir: Dekabr SAT natijasini kutyapman va universitetlarga tayyorlanyapman",
+        heroBio: "Tadqiqot yozishga, matematikaga, debatlarga va sunʼiy intellektga qiziqaman. Qiyin vazifalarni bajarishni, oʻzimga savollar berishni va hamma narsani noldan oʻzim qurishni yaxshi koʻraman.",
+        btnAbout: "Men haqimda",
+        btnAchievements: "Erishgan yutuqlarim",
+        btnConnectHero: "Bog‘lanish",
+        heroQuote: "“Nima bersangiz ham, qilishga harakat qilaman.”",
+        uploadPhotoLabel: "+ Rasm qo'shish",
+        portraitCaption: "Sevinch Jaloliddinova",
+        portraitSubcaption: "Bulungʻur · Samarqand · 2026",
+        marqueeValues: [
+          "Intellektual qiziqish",
+          "Akademik kuchli",
+          "Kreativlik",
+          "To‘xtamasdan o‘sishga intilish"
+        ],
+        // 01 / Personal
+        kickerPersonal: "01 / SHAXSIY MA'LUMOTLAR",
+        headingPersonal: "Hayot yo'lim va maqsadlarim",
+        labelStory: "Qisqacha o'zim haqimda",
+        personalStory: "Samarqand viloyati, Bulungʻur tumanida 2010-yil mart oyida tugʻilganman. Hozirda 1-sonli texnikumda 2-kursda oʻqiyman. Ayni paytda sunʼiy intellekt yoki kompyuter fanlari yoʻnalishi boʻyicha CMU Qatar, Doha Fan va Texnologiyalar Universiteti (UDST), Boston Universiteti, Rays Universiteti (Rice) va Dyuk Kunshan Universiteti (DKU)ga hujjat topshirishga tayyorlanyapman.",
+        labelBorn: "Tugʻilgan sana va joy",
+        valBornMain: "2010-yil mart",
+        valBornSub: "Bulungʻur, Samarqand",
+        labelEducation: "Taʼlim",
+        valEduMain: "1-sonli texnikum",
+        valEduSub: "2-kurs oʻquvchisi",
+        labelMajor: "Yoʻnalish",
+        valMajorMain: "Sunʼiy intellekt (AI) / Kompyuter fanlari (CS)",
+        labelUniversities: "Maqsadli universitetlar",
+        labelTargetNote: "AI va Computer Science yoʻnalishi",
+        universities: [
+          "CMU Qatar",
+          "Doha Fan va Texnologiyalar Universiteti (UDST)",
+          "Boston Universiteti",
+          "Rays Universiteti (Rice)",
+          "Dyuk Kunshan Universiteti (DKU)"
+        ],
+        // 02 / Scores & Programs
+        kickerScores: "02 / IMTIHON NATIJALARI VA DASTURLAR",
+        headingScores: "Xalqaro imtihonlar va Milliy Dastur",
+        ieltsBadge: "Academic",
+        ieltsSub: "Umumiy ball · C1 daraja",
+        ieltsFooter: "Tasdiqlangan ingliz tili darajasi",
+        satBadge: "Dekabr natijasi kutilmoqda",
+        satSub: "Hozirgi natija — dekabr oyidagi SAT javobini kutyapman (bundan ham yuqori ball maqsad qilingan)",
+        satFooter: "Qayta topshirilgan · Dek 2026",
+        milliyTag: "MILLIY DASTUR",
+        milliyTopBadge: "Top ~2%",
+        milliySub: "Samarqand viloyati bo‘yicha 3 000 dan ortiq o‘quvchi orasida 64-o‘rinni egallab, Milliy Dasturga qabul qilindim.",
+        milliyFooter: "Milliy Dastur ishtirokchisi",
+        // 03 / Research
+        kickerResearch: "03 / TADQIQOT",
+        headingResearch: "Ilmiy maqola va tadqiqot dasturi",
+        atlasBadge: "Atlas Research Institute bitiruvchisi",
+        researchFieldBadge: "Taʼlim tahlili va tadqiqot",
+        paperTitle: "“Nega Samarqanddagi o‘quvchilar qo‘shimcha darslarga tayanadi?” (Why Students in Samarkand Rely on Additional Classes)",
+        paperSummary: "Samarqandlik yuqori sinf o‘quvchilari orasida repetitorlik va qo‘shimcha kurslarga bo‘lgan talabning ortish sabablarini o‘rganuvchi tadqiqot. Ishda kirish imtihonlari bosimi, maktab darslaridagi ehtiyojlar va qo‘shimcha tayyorgarlikning o‘quv natijalariga taʼsiri tahlil qilingan.",
+        archiveLabel: "Tadqiqot arxivi",
+        archiveInstitute: "Atlas Research Institute",
+        archiveNote: "Atlas Research Institute bitiruvchilari ilmiy ishlari bazasida mavjud.",
+        archiveStatus: "Alumna · Samarqand",
+        // 04 / Achievements
+        kickerAchievements: "04 / YUTUQLAR",
+        headingAchievements: "Olimpiadalar va debat yutuqlari",
+        achievementsCards: [
+          {
+            badge: "1-oʻrin · Bulungʻur tumani",
+            title: "1-oʻrin — Bulungʻur tumani ingliz tili olimpiadasi",
+            desc: "Ingliz tili fan olimpiadasining Bulungʻur tumani bosqichida mutlaq 1-oʻrinni egalladim.",
+            footer: "Bulungʻur tumani · 1-oʻrin"
+          },
+          {
+            badge: "2 karra g‘olib · Tuman",
+            title: "Registon olimpiadasi g‘olibi (2 marta)",
+            desc: "Registon olimpiadasining tuman bosqichida ikki marta g‘oliblikni qo‘lga kiritdim.",
+            footer: "Registon olimpiadasi · 2x"
+          },
+          {
+            badge: "3x Best Debater",
+            title: "3 marta “Eng yaxshi debatchi”",
+            desc: "Debat turnirlarida kuchli dalillar, mantiqiy tahlil va notiqlik mahorati uchun 3 marta “Best Debater” unvoniga sazovor bo‘ldim.",
+            footer: "Debat · 3x Best Debater"
+          }
+        ],
+        // 05 / Beyond Academics (Personal Interests & Art)
+        kickerInterests: "05 / QIZIQISHLAR VA SANʼAT",
+        headingInterests: "Shaxsiy qiziqishlarim va ijodiy ishlarim",
+        subtitleInterests: "Darslar va tadqiqotlardan tashqari vaqtimni debat hakamligi va mentorligiga, sportga, pazandachilikka hamda rasm chizishga bag‘ishlayman.",
+        interestsList: [
+          { title: "Debat hakami", sub: "Turnirlarni baholash", icon: "⚖️" },
+          { title: "Debat mentori", sub: "Jamoalarni tayyorlash", icon: "🎙️" },
+          { title: "Voleybol · 3 yil", sub: "Jamoaviy sport", icon: "🏐" },
+          { title: "Badminton", sub: "Sport mashg‘ulotlari", icon: "🏸" },
+          { title: "Tadqiqot", sub: "Mustaqil izlanishlar", icon: "🔬" },
+          { title: "Pazandachilik · 4 yil", sub: "Taomlar tayyorlash", icon: "🍳" },
+          { title: "Rassomchilik / San'at", sub: "Rasm va ijod", icon: "🎨" }
+        ],
+        artGalleryHeading: "Ijodiy ishlarim galereyasi",
+        artGalleryHint: "Qo‘lda chizilgan ijodiy ishlar",
+        artFramePrefix: "Ijodiy ish 0",
+        artUploadCta: "",
+        artChangePill: "",
+        artCaptionPlaceholder: "Qisqacha izoh yozing...",
+        // 06 / Guestbook
+        kickerGuestbook: "06 / FIKRLAR",
+        headingGuestbook: "Fikr qoldiring",
+        subtitleGuestbook: "Loyihalarim bo‘yicha fikringiz, savolingiz bormi yoki shunchaki salomlashmoqchimisiz? Quyida xabar qoldiring.",
+        formNameLabel: "Ismingiz",
+        namePlaceholder: "Ismingiz",
+        formRoleLabel: "Kimsiz?",
+        rolePlaceholder: "Kimsiz? (masalan: o‘quvchi, ustoz, do‘st)",
+        formMsgLabel: "Xabaringiz",
+        msgPlaceholder: "Xabaringizni shu yerga yozing...",
+        btnPostNote: "Yuborish",
+        noteConfirmation: "Fikringiz uchun rahmat!",
+        // 07 / Connect
+        kickerConnect: "07 / ALOQA",
+        headingConnect: "Bog‘lanish",
+        subtitleConnect: "Tadqiqot loyihalari, debatlar yoki universitetlarga topshirish bo‘yicha savollar uchun bemalol yozing.",
+        tgDesc: "Eng tezkor aloqa usuli",
+        tgOpenBtn: "Telegramda yozish",
+        liDesc: "Akademik yangiliklar va tadqiqotlar",
+        liOpenBtn: "Profilni ko‘rish",
+        emailDesc: "Rasmiy takliflar va hamkorlik uchun",
+        emailSendBtn: "Email yuborish",
+        copiedToast: "Nusxa olindi!",
+        footerText: "© 2026 Sevinch Jaloliddinova"
+      },
+
+      ru: {
+        navPersonal: "Обо мне",
+        navScores: "Баллы",
+        navResearch: "Исследование",
+        navAchievements: "Достижения",
+        navInterests: "Интересы",
+        navConnect: "Контакты",
+        roleSubtitle: "Ученица · Исследователь · Дебатёр · Креатор",
+        statusText: "Сейчас: Жду декабрьский балл SAT и готовлюсь к поступлению",
+        heroBio: "Исследую стык математики, технологий и творчества. Люблю разбираться в сложных задачах, подвергать привычное сомнению и создавать проекты с нуля.",
+        btnAbout: "Мой путь",
+        btnAchievements: "Достижения",
+        btnConnectHero: "Связаться",
+        heroQuote: "“Бросьте мне любую задачу — я разберусь.”",
+        uploadPhotoLabel: "+ Добавить фото",
+        portraitCaption: "Севинч Жалолиддинова",
+        portraitSubcaption: "Булунгур · Самарканд · 2026",
+        marqueeValues: [
+          "Любознательность",
+          "Академические успехи",
+          "Творчество",
+          "Постоянный рост"
+        ],
+        // 01 / Personal
+        kickerPersonal: "01 / ОБО МНЕ",
+        headingPersonal: "Биография и цели",
+        labelStory: "Моя история",
+        personalStory: "Я родилась в марте 2010 года в Булунгуре (Самаркандская область) и сейчас учусь на 2-м курсе Техникума №1. Сейчас я активно занимаюсь исследованиями и готовлюсь к поступлению на направление Computer Science или искусственный интеллект в CMU Qatar, UDST, Бостонский университет, Университет Райса или Университет Дьюк Куньшань (DKU).",
+        labelBorn: "Дата и место рождения",
+        valBornMain: "Март 2010",
+        valBornSub: "Булунгур, Самарканд, Узбекистан",
+        labelEducation: "Учёба",
+        valEduMain: "Техникум №1",
+        valEduSub: "2-й курс",
+        labelMajor: "Направление",
+        valMajorMain: "Компьютерные науки (CS) / Искусственный интеллект (AI)",
+        labelUniversities: "Целевые вузы",
+        labelTargetNote: "Направление CS и AI",
+        universities: [
+          "CMU Qatar",
+          "Университет науки и технологий Дохи (UDST)",
+          "Бостонский университет",
+          "Университет Райса",
+          "Университет Дьюк Куньшань (DKU)"
+        ],
+        // 02 / Scores & Programs
+        kickerScores: "02 / БАЛЛЫ И ПРОГРАММЫ",
+        headingScores: "Экзамены и конкурсный отбор",
+        ieltsBadge: "Academic",
+        ieltsSub: "Общий балл · Уровень C1",
+        ieltsFooter: "Подтверждённый уровень английского",
+        satBadge: "Ожидаю дек. балл",
+        satSub: "Текущий результат — ожидаю итоги декабрьского SAT (рассчитываю на более высокий балл)",
+        satFooter: "Пересдача пройдена · Дек 2026",
+        milliyTag: "MILLIY DASTUR",
+        milliyTopBadge: "Топ ~2%",
+        milliySub: "Заняла 64-е место среди более чем 3 000 школьников Самарканда и прошла в Национальную программу.",
+        milliyFooter: "Участница Milliy Dastur",
+        // 03 / Research
+        kickerResearch: "03 / ИССЛЕДОВАНИЯ",
+        headingResearch: "Научная работа и стипендия",
+        atlasBadge: "Выпускница Atlas Research Institute",
+        researchFieldBadge: "Образовательная политика и аналитика",
+        paperTitle: "“Почему школьники Самарканда полагаются на дополнительные занятия” (Why Students in Samarkand Rely on Additional Classes)",
+        paperSummary: "Эмпирическое исследование причин высокой популярности репетиторов и дополнительных курсов среди старшеклассников Самарканда. В работе анализируется нагрузка перед вступительными экзаменами, пробелы в школьной программе и влияние дополнительной подготовки на успеваемость.",
+        archiveLabel: "Архив публикаций",
+        archiveInstitute: "Atlas Research Institute",
+        archiveNote: "Работа представлена в каталоге исследований выпускников Atlas Research Institute.",
+        archiveStatus: "Alumna · Самарканд",
+        // 04 / Achievements
+        kickerAchievements: "04 / ДОСТИЖЕНИЯ",
+        headingAchievements: "Олимпиады и дебаты",
+        achievementsCards: [
+          {
+            badge: "1-е место · Булунгурский район",
+            title: "1-е место — Олимпиада по английскому языку (Булунгурский район)",
+            desc: "Заняла первое место на районном этапе предметной олимпиады по английскому языку в Булунгурском районе.",
+            footer: "Булунгурский район · 1-е место"
+          },
+          {
+            badge: "Двукратный победитель",
+            title: "Победительница олимпиады Registon (2 раза)",
+            desc: "Дважды становилась победительницей районного этапа олимпиады Registon.",
+            footer: "Олимпиада Registon · 2x"
+          },
+          {
+            badge: "3x Best Debater",
+            title: "Трижды «Лучший дебатёр»",
+            desc: "Три раза признавалась лучшим спикером (Best Debater) на турнирах по дебатам за сильную аргументацию и критическое мышление.",
+            footer: "Дебаты · 3x Best Debater"
+          }
+        ],
+        // 05 / Beyond Academics (Personal Interests & Art)
+        kickerInterests: "05 / ИНТЕРЕСЫ И ТВОРЧЕСТВО",
+        headingInterests: "Личные интересы и галерея работ",
+        subtitleInterests: "Помимо учёбы и исследований, я сужу и тренирую дебатёров, играю в волейбол и бадминтон, готовлю и рисую.",
+        interestsList: [
+          { title: "Судья дебатов", sub: "Судейство турниров", icon: "⚖️" },
+          { title: "Ментор по дебатам", sub: "Подготовка команд", icon: "🎙️" },
+          { title: "Волейбол · 3 года", sub: "Командный спорт", icon: "🏐" },
+          { title: "Бадминтон", sub: "Игровой спорт", icon: "🏸" },
+          { title: "Исследования", sub: "Самостоятельные проекты", icon: "🔬" },
+          { title: "Кулинария · 4 года", sub: "Кулинарные эксперименты", icon: "🍳" },
+          { title: "Искусство / Рисование", sub: "Живопись и скетчи", icon: "🎨" }
+        ],
+        artGalleryHeading: "Галерея работ",
+        artGalleryHint: "Оригинальные рисунки",
+        artFramePrefix: "Работа 0",
+        artUploadCta: "",
+        artChangePill: "",
+        artCaptionPlaceholder: "Добавьте короткое описание...",
+        // 06 / Guestbook
+        kickerGuestbook: "06 / ГОСТЕВАЯ КНИГА",
+        headingGuestbook: "Оставить отзыв",
+        subtitleGuestbook: "Есть идеи по проектам, вопросы или просто хотите поздороваться? Напишите пару строк ниже.",
+        formNameLabel: "Ваше имя",
+        namePlaceholder: "Ваше имя",
+        formRoleLabel: "Кто вы?",
+        rolePlaceholder: "Кто вы? (например: однокурсник, ментор, друг)",
+        formMsgLabel: "Сообщение",
+        msgPlaceholder: "Напишите ваше сообщение...",
+        btnPostNote: "Отправить",
+        noteConfirmation: "Спасибо за сообщение!",
+        // 07 / Connect
+        kickerConnect: "07 / КОНТАКТЫ",
+        headingConnect: "Связаться со мной",
+        subtitleConnect: "Открыта к совместным исследованиям, дебатам и общению по поводу поступления.",
+        tgDesc: "Самый быстрый способ написать мне",
+        tgOpenBtn: "Открыть Telegram",
+        liDesc: "Академические новости и исследования",
+        liOpenBtn: "Открыть профиль",
+        emailDesc: "Для официальных писем и предложений",
+        emailSendBtn: "Написать на почту",
+        copiedToast: "Скопировано в буфер обмена!",
+        footerText: "© 2026 Севинч Жалолиддинова · Сделано с интересом к миру."
+      }
+    };
+
+    // ==========================================
+    // 2. LANGUAGE SWITCHER LOGIC
+    // ==========================================
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+
+      // Update active language pill
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.classList.add('bg-[#C996A0]', 'text-[#0F1D32]', 'shadow-sm');
+          btn.classList.remove('text-slate-300', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-[#C996A0]', 'text-[#0F1D32]', 'shadow-sm');
+          btn.classList.add('text-slate-300', 'hover:text-white');
+        }
+      });
+
+      // Nav Links
+      document.getElementById('navPersonal').textContent = t.navPersonal;
+      document.getElementById('navScores').textContent = t.navScores;
+      document.getElementById('navResearch').textContent = t.navResearch;
+      document.getElementById('navAchievements').textContent = t.navAchievements;
+      document.getElementById('navInterests').textContent = t.navInterests;
+      document.getElementById('navConnect').textContent = t.navConnect;
+
+      // Hero & Status
+      document.getElementById('roleSubtitle').textContent = t.roleSubtitle;
+      document.getElementById('statusText').textContent = t.statusText;
+      document.getElementById('heroBio').textContent = t.heroBio;
+      document.getElementById('btnAbout').textContent = t.btnAbout;
+      document.getElementById('btnAchievements').textContent = t.btnAchievements;
+      document.getElementById('btnConnectHero').textContent = t.btnConnectHero;
+      document.getElementById('heroQuote').textContent = t.heroQuote;
+      document.getElementById('uploadPhotoLabel').textContent = t.uploadPhotoLabel;
+      document.getElementById('portraitCaption').textContent = t.portraitCaption;
+      document.getElementById('portraitSubcaption').textContent = t.portraitSubcaption;
+
+      // Marquee Core Values
+      const buildMarqueeHTML = (items) =>
+        items.map(val => `
+          <span class="inline-flex items-center gap-4 text-sm sm:text-base font-medium text-slate-200 whitespace-nowrap">
+            <span>${val}</span>
+            <span class="text-[#C996A0] text-xs">✦</span>
+          </span>
+        `).join('');
+
+      const marqueeHTML = buildMarqueeHTML([...t.marqueeValues, ...t.marqueeValues]);
+      document.getElementById('marqueeTrack1').innerHTML = marqueeHTML;
+      document.getElementById('marqueeTrack2').innerHTML = marqueeHTML;
+
+      // 01 / Personal Bento Section
+      document.getElementById('kickerPersonal').textContent = t.kickerPersonal;
+      document.getElementById('headingPersonal').textContent = t.headingPersonal;
+      document.getElementById('labelStory').textContent = t.labelStory;
+      document.getElementById('personalStory').textContent = t.personalStory;
+      document.getElementById('labelBorn').textContent = t.labelBorn;
+      document.getElementById('valBornMain').textContent = t.valBornMain;
+      document.getElementById('valBornSub').textContent = t.valBornSub;
+      document.getElementById('labelEducation').textContent = t.labelEducation;
+      document.getElementById('valEduMain').textContent = t.valEduMain;
+      document.getElementById('valEduSub').textContent = t.valEduSub;
+      document.getElementById('labelMajor').textContent = t.labelMajor;
+      document.getElementById('valMajorMain').textContent = t.valMajorMain;
+      document.getElementById('labelUniversities').textContent = t.labelUniversities;
+      document.getElementById('labelTargetNote').textContent = t.labelTargetNote;
+
+      document.getElementById('universityPills').innerHTML = t.universities.map(uni => `
+        <span class="px-3.5 py-2 rounded-xl bg-[#0F1D32]/55 hover:bg-[#381E32]/60 border border-[#C996A0]/20 hover:border-[#C996A0]/45 text-xs sm:text-sm text-slate-200 transition-colors">
+          ${uni}
+        </span>
+      `).join('');
+
+      // 02 / Scores & Programs
+      document.getElementById('kickerScores').textContent = t.kickerScores;
+      document.getElementById('headingScores').textContent = t.headingScores;
+      document.getElementById('ieltsBadge').textContent = t.ieltsBadge;
+      document.getElementById('ieltsSub').textContent = t.ieltsSub;
+      document.getElementById('ieltsFooter').textContent = t.ieltsFooter;
+      document.getElementById('satBadge').textContent = t.satBadge;
+      document.getElementById('satSub').textContent = t.satSub;
+      document.getElementById('satFooter').textContent = t.satFooter;
+      document.getElementById('milliyTag').textContent = t.milliyTag;
+      document.getElementById('milliyTopBadge').textContent = t.milliyTopBadge;
+      document.getElementById('milliySub').textContent = t.milliySub;
+      document.getElementById('milliyFooter').textContent = t.milliyFooter;
+
+      // 03 / Research
+      document.getElementById('kickerResearch').textContent = t.kickerResearch;
+      document.getElementById('headingResearch').textContent = t.headingResearch;
+      document.getElementById('atlasBadge').innerHTML = `<span>✦</span><span>${t.atlasBadge}</span>`;
+      document.getElementById('researchFieldBadge').textContent = t.researchFieldBadge;
+      document.getElementById('paperTitle').textContent = t.paperTitle;
+      document.getElementById('paperSummary').textContent = t.paperSummary;
+      document.getElementById('archiveLabel').textContent = t.archiveLabel;
+      document.getElementById('archiveInstitute').textContent = t.archiveInstitute;
+      document.getElementById('archiveNote').textContent = t.archiveNote;
+      document.getElementById('archiveStatus').textContent = t.archiveStatus;
+
+      // 04 / Achievements (Olympiads & Debate)
+      document.getElementById('kickerAchievements').textContent = t.kickerAchievements;
+      document.getElementById('headingAchievements').textContent = t.headingAchievements;
+      document.getElementById('achievementsGrid').innerHTML = t.achievementsCards.map(card => `
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#C996A0]/15 border border-[#C996A0]/30 text-[11px] font-semibold text-[#e7c6cd]">
+              ${card.badge}
+            </span>
+            <h3 class="font-serif text-xl font-semibold text-slate-100 leading-snug">
+              ${card.title}
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              ${card.desc}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-[#8E99A8]">
+            <span>${card.footer}</span>
+            <span class="text-[#C996A0]">✦</span>
+          </div>
+        </article>
+      `).join('');
+
+      // 05 / Beyond Academics (Personal Interests & Art Gallery)
+      document.getElementById('kickerInterests').textContent = t.kickerInterests;
+      document.getElementById('headingInterests').textContent = t.headingInterests;
+      document.getElementById('subtitleInterests').textContent = t.subtitleInterests;
+      document.getElementById('interestsGrid').innerHTML = t.interestsList.map(item => `
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-[#0F1D32]/65 border border-[#C996A0]/25 flex items-center justify-center text-lg">
+            ${item.icon}
+          </div>
+          <div class="min-w-0">
+            <p class="font-serif text-sm sm:text-base font-semibold text-slate-100 leading-snug">${item.title}</p>
+            <p class="text-xs text-[#8E99A8] mt-0.5">${item.sub}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('artGalleryHeading').textContent = t.artGalleryHeading;
+      document.getElementById('artGalleryHint').textContent = t.artGalleryHint;
+      document.querySelectorAll('.art-frame-label').forEach(el => {
+        const idx = el.getAttribute('data-index');
+        el.textContent = `${t.artFramePrefix}${idx}`;
+      });
+      document.querySelectorAll('.art-upload-cta').forEach(el => {
+        el.textContent = t.artUploadCta;
+      });
+      document.querySelectorAll('.art-change-pill').forEach(el => {
+        el.textContent = t.artChangePill;
+      });
+      [1, 2, 3].forEach(idx => {
+        const titleInput = document.getElementById(`artTitle${idx}`);
+        const captionInput = document.getElementById(`artCaption${idx}`);
+        if (titleInput && /^Artwork 0\d$|^Ijodiy ish 0\d$|^Работа 0\d$/.test(titleInput.value)) {
+          titleInput.value = `${t.artFramePrefix}${idx}`;
+        }
+        if (captionInput) {
+          captionInput.placeholder = t.artCaptionPlaceholder;
+        }
+      });
+
+      // 06 / Guestbook
+      document.getElementById('kickerGuestbook').textContent = t.kickerGuestbook;
+      document.getElementById('headingGuestbook').textContent = t.headingGuestbook;
+      document.getElementById('subtitleGuestbook').textContent = t.subtitleGuestbook;
+      document.getElementById('formNameLabel').textContent = t.formNameLabel;
+      document.getElementById('noteName').placeholder = t.namePlaceholder;
+      document.getElementById('formRoleLabel').textContent = t.formRoleLabel;
+      document.getElementById('noteRole').placeholder = t.rolePlaceholder;
+      document.getElementById('formMsgLabel').textContent = t.formMsgLabel;
+      document.getElementById('noteMessage').placeholder = t.msgPlaceholder;
+      document.getElementById('btnPostNote').textContent = t.btnPostNote;
+      document.getElementById('noteConfirmation').textContent = t.noteConfirmation;
+
+      // 07 / Connect
+      document.getElementById('kickerConnect').textContent = t.kickerConnect;
+      document.getElementById('headingConnect').textContent = t.headingConnect;
+      document.getElementById('subtitleConnect').textContent = t.subtitleConnect;
+      document.getElementById('tgDesc').textContent = t.tgDesc;
+      document.getElementById('tgOpenBtn').textContent = t.tgOpenBtn;
+      document.getElementById('liDesc').textContent = t.liDesc;
+      document.getElementById('liOpenBtn').textContent = t.liOpenBtn;
+      document.getElementById('emailDesc').textContent = t.emailDesc;
+      document.getElementById('emailSendBtn').textContent = t.emailSendBtn;
+
+      // Footer
+      document.getElementById('footerText').textContent = t.footerText;
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    // ==========================================
+    // 3. INTERACTIVE PORTRAIT & 3-FRAME ART GALLERY PREVIEWS
+    // ==========================================
+    const photoInput = document.getElementById('photoInput');
+    const portraitPreview = document.getElementById('portraitPreview');
+    const monogramPlaceholder = document.getElementById('monogramPlaceholder');
+
+    if (photoInput) {
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          portraitPreview.src = event.target.result;
+          portraitPreview.classList.remove('hidden');
+          monogramPlaceholder.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.querySelectorAll('.art-file-input').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const slot = input.getAttribute('data-slot');
+        const imgEl = document.getElementById(`artImg${slot}`);
+        const placeholderEl = document.getElementById(`artPlaceholder${slot}`);
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          imgEl.src = event.target.result;
+          imgEl.classList.remove('hidden');
+          placeholderEl.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // ==========================================
+    // 4. GUESTBOOK NOTES & CLIPBOARD TOAST
+    // ==========================================
+    const defaultNotes = [
+      {
+        name: "Dilnoza R.",
+        role: "Atlas Research Mentor",
+        message: "Your empirical inquiry on tutoring in Samarkand stood out for its clarity and rigor. Wishing you the very best with your university applications!"
+      },
+      {
+        name: "Jasur K.",
+        role: "Debate Teammate",
+        message: "Still amazed by how calmly you break down complex motions in round. Congrats on 3x Best Debater!"
+      }
+    ];
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderNotes() {
+      const grid = document.getElementById('notesGrid');
+      if (!grid) return;
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem('sevinch_guestbook') || '[]');
+      } catch (e) {
+        saved = [];
+      }
+      const allNotes = [...saved, ...defaultNotes];
+      const tilts = ['note-tilt-1', 'note-tilt-2', 'note-tilt-3'];
+
+      grid.innerHTML = allNotes.map((n, idx) => `
+        <article class="glass-card note-card ${tilts[idx % tilts.length]} rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <p class="text-sm text-slate-200 leading-relaxed">“${escapeHTML(n.message)}”</p>
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-100">${escapeHTML(n.name)}</span>
+            <span class="text-[#C996A0]">${escapeHTML(n.role || 'Visitor')}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    const noteForm = document.getElementById('noteForm');
+    if (noteForm) {
+      noteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('noteName').value.trim();
+        const role = document.getElementById('noteRole').value.trim() || 'Visitor';
+        const message = document.getElementById('noteMessage').value.trim();
+        if (!name || !message) return;
+
+        try {
+          const saved = JSON.parse(localStorage.getItem('sevinch_guestbook') || '[]');
+          saved.unshift({ name, role, message });
+          localStorage.setItem('sevinch_guestbook', JSON.stringify(saved));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+
+        noteForm.reset();
+        renderNotes();
+
+        const conf = document.getElementById('noteConfirmation');
+        conf.classList.remove('hidden');
+        setTimeout(() => conf.classList.add('hidden'), 3500);
+      });
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      banner.classList.remove('translate-y-6', 'opacity-0');
+      setTimeout(() => {
+        banner.classList.add('translate-y-6', 'opacity-0');
+      }, 2400);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const val = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(val);
+        } catch (e) {
+          // Fallback if clipboard API is restricted
+        }
+        showToast(translations[currentLang].copiedToast);
+      });
+    });
+
+    // ==========================================
+    // 6. MOUSE-FOLLOWING SPOTLIGHT GLOW
+    // ==========================================
+    const spotlight = document.getElementById('spotlight');
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.setProperty('--mouse-x', `${e.clientX}px`);
+      spotlight.style.setProperty('--mouse-y', `${e.clientY}px`);
+    });
+
+    // ==========================================
+    // 7. π NEURAL CONSTELLATION BACKGROUND TOGGLE
+    // ==========================================
+    const neuralToggle = document.getElementById('neuralToggle');
+    const canvas = document.getElementById('neuralCanvas');
+    const ctx = canvas.getContext('2d');
+    let neuralActive = false;
+    let animationFrameId = null;
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 1
+      }));
+    }
+
+    function drawNeuralNetwork() {
+      if (!neuralActive) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(201, 150, 160, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(142, 153, 168, ${(1 - dist / 135) * 0.28})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(drawNeuralNetwork);
+    }
+
+    neuralToggle.addEventListener('click', () => {
+      neuralActive = !neuralActive;
+      if (neuralActive) {
+        resizeCanvas();
+        initParticles();
+        canvas.classList.remove('opacity-0');
+        canvas.classList.add('opacity-100');
+        neuralToggle.classList.add('bg-[#C996A0]/20', 'border-[#C996A0]', 'text-[#C996A0]');
+        drawNeuralNetwork();
+      } else {
+        canvas.classList.remove('opacity-100');
+        canvas.classList.add('opacity-0');
+        neuralToggle.classList.remove('bg-[#C996A0]/20', 'border-[#C996A0]', 'text-[#C996A0]');
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (neuralActive) {
+        resizeCanvas();
+        initParticles();
+      }
+    });
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+      renderNotes();
+    });
+  </script>
+</body>
+</html>
